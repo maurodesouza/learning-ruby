@@ -33,8 +33,9 @@ require_relative "classes/mixins/refinements"
 require_relative "classes/metaprogramming/open_classes"
 require_relative "classes/metaprogramming/send_and_introspection"
 require_relative "classes/metaprogramming/define_method"
+require_relative "classes/metaprogramming/method_missing"
 
-CURRENT_CLASS = 30
+CURRENT_CLASS = 31
 
 # Class number => lesson module. Every lesson module responds to `run`.
 CLASSES = {
@@ -68,6 +69,7 @@ CLASSES = {
   28 => Classes::Metaprogramming::OpenClasses,
   29 => Classes::Metaprogramming::SendAndIntrospection,
   30 => Classes::Metaprogramming::DefineMethod,
+  31 => Classes::Metaprogramming::MethodMissing,
 }.freeze
 
 def main(current = CURRENT_CLASS)
