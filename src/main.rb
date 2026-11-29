@@ -20,8 +20,9 @@ require_relative "classes/basic/14_classes"
 require_relative "classes/basic/15_inheritance"
 require_relative "classes/basic/16_modules"
 require_relative "classes/basic/17_struct_and_data"
+require_relative "classes/blocks/blocks_and_yield"
 
-CURRENT_CLASS = 17
+CURRENT_CLASS = 18
 
 # Class number => lesson module. Every lesson module responds to `run`.
 CLASSES = {
@@ -42,6 +43,7 @@ CLASSES = {
   15 => Classes::Basic::Inheritance,
   16 => Classes::Basic::Modules,
   17 => Classes::Basic::StructAndData,
+  18 => Classes::Blocks::BlocksAndYield,
 }.freeze
 
 def main(current = CURRENT_CLASS)
