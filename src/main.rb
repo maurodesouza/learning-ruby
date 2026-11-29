@@ -11,8 +11,9 @@ require_relative "classes/basic/5_arrays"
 require_relative "classes/basic/6_hashes"
 require_relative "classes/basic/7_ranges"
 require_relative "classes/basic/8_objects_and_references"
+require_relative "classes/basic/9_methods"
 
-CURRENT_CLASS = 8
+CURRENT_CLASS = 9
 
 # Class number => lesson module. Every lesson module responds to `run`.
 CLASSES = {
@@ -24,6 +25,7 @@ CLASSES = {
   6 => Classes::Basic::Hashes,
   7 => Classes::Basic::Ranges,
   8 => Classes::Basic::ObjectsAndReferences,
+  9 => Classes::Basic::Methods,
 }.freeze
 
 def main(current = CURRENT_CLASS)
