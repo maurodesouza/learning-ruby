@@ -30,8 +30,9 @@ require_relative "classes/mixins/include_and_extend"
 require_relative "classes/mixins/comparable_and_enumerable"
 require_relative "classes/mixins/prepend"
 require_relative "classes/mixins/refinements"
+require_relative "classes/metaprogramming/open_classes"
 
-CURRENT_CLASS = 27
+CURRENT_CLASS = 28
 
 # Class number => lesson module. Every lesson module responds to `run`.
 CLASSES = {
@@ -62,6 +63,7 @@ CLASSES = {
   25 => Classes::Mixins::ComparableAndEnumerable,
   26 => Classes::Mixins::Prepend,
   27 => Classes::Mixins::Refinements,
+  28 => Classes::Metaprogramming::OpenClasses,
 }.freeze
 
 def main(current = CURRENT_CLASS)
