@@ -39,8 +39,9 @@ require_relative "classes/metaprogramming/singleton_and_hooks"
 require_relative "classes/concurrency/threads"
 require_relative "classes/concurrency/mutex"
 require_relative "classes/concurrency/queue"
+require_relative "classes/concurrency/condition_variable"
 
-CURRENT_CLASS = 36
+CURRENT_CLASS = 37
 
 # Class number => lesson module. Every lesson module responds to `run`.
 CLASSES = {
@@ -80,6 +81,7 @@ CLASSES = {
   34 => Classes::Concurrency::Threads,
   35 => Classes::Concurrency::Mutex,
   36 => Classes::Concurrency::Queue,
+  37 => Classes::Concurrency::ConditionVariable,
 }.freeze
 
 def main(current = CURRENT_CLASS)
