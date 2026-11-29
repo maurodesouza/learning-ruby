@@ -13,6 +13,9 @@ module Classes
         # object itself, so it works as a counter shared by the class.
         @created = 0
 
+        # In the class body, self is the class itself.
+        SELF_IN_BODY = self
+
         class << self
           attr_reader :created
         end
@@ -41,8 +44,9 @@ module Classes
         end
 
         def deposit(amount)
-          # Private setters are the one exception where `self.` is allowed
-          # (and required, or Ruby would create a local variable instead).
+          # Private methods may be called with the literal receiver `self.`
+          # (Ruby 2.7+). For a setter it is required: `balance = ...` alone
+          # would create a local variable instead of calling `balance=`.
           self.balance = balance + amount
           self # returning self allows chaining
         end
@@ -138,7 +142,8 @@ module Classes
         # Inside an instance method, self is the object; inside the class
         # body or a `def self.` method, self is the class.
         Utils.assert(bob.deposit(0).equal?(bob))
-        Utils.assert_equal(Account, Account.instance_eval { self })
+        Utils.assert(Account::SELF_IN_BODY.equal?(Account))
+        Utils.assert(Account.open("Cy").instance_of?(Account)) # `new` inside open = Account.new
 
         Utils.header("Equality")
 

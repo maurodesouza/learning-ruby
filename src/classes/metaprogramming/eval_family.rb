@@ -87,8 +87,14 @@ module Classes
         # instance_exec lets you pass your own.
         add = ->(extra) { @cents + extra }
         Utils.assert_equal(260, wallet.instance_exec(10, &add))
-        # wallet.instance_eval(10, &add) # ArgumentError: wrong number of arguments
+
+        # instance_eval only takes arguments in its STRING form
+        # (`instance_eval(code, file, line)`); with a block it accepts none, so
+        # passing 10 raises "wrong number of arguments (given 1, expected 0)".
         Utils.assert_raises(ArgumentError) { wallet.instance_eval(10, &add) }
+        # Without the 10, the lambda receives the wallet itself as `extra`,
+        # and `@cents + wallet` fails: that's why instance_exec exists.
+        Utils.assert_raises(TypeError) { wallet.instance_eval(&add) }
         puts "wallet.instance_exec(10) { |extra| @cents + extra } => #{wallet.instance_exec(10, &add)}"
 
         Utils.header("A small DSL")

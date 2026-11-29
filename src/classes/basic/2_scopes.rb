@@ -26,8 +26,9 @@ module Classes
       class Dog < Animal; end
 
       # A class-level instance variable (`@` written in the class body or in a
-      # `self.` method) belongs only to that class object. Subclasses get their
-      # own, independent copy. That's why it is the preferred tool.
+      # `self.` method) belongs only to that class object. Subclasses do NOT
+      # inherit it: in Drone it starts as nil until Drone sets its own. That
+      # isolation is why it is the preferred tool.
       class Robot
         @built = 0
 
@@ -114,10 +115,11 @@ module Classes
         # Creating a Dog bumps the counter that Animal sees too: @@ is shared
         # through the whole hierarchy.
         before = Animal.created
-        Animal.new
-        Dog.new
-        Utils.assert_equal(before + 2, Animal.created)
-        Utils.assert_equal(Animal.created, Dog.created)
+        Dog.new # only a Dog is created...
+        Utils.assert_equal(before + 1, Animal.created) # ...and Animal sees it
+        # Dog has no @@created of its own: the only one lives in Animal.
+        Utils.assert_equal([:@@created], Animal.class_variables(false))
+        Utils.assert_equal([], Dog.class_variables(false))
 
         # The class-level instance variables are independent per class.
         Robot.reset!
@@ -127,6 +129,9 @@ module Classes
         Drone.build!
         Utils.assert_equal([2, 1], [Robot.built, Drone.built])
         puts "Robot built #{Robot.built}, Drone built #{Drone.built}"
+
+        # Without its own `@built = 0`, a subclass would just read nil.
+        Utils.assert_equal(nil, Class.new(Robot).built)
 
         Utils.header("Global variables ($)")
 

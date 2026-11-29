@@ -89,13 +89,19 @@ module Classes
 
       # Swaps $stderr for a StringIO while the block runs, returning
       # [block result, everything written to stderr].
+      # Captures what the block writes to stderr. `$VERBOSE = false` keeps
+      # default-level warnings on even under `ruby -W0` (which sets it to nil
+      # and silences them), so the demo behaves the same with any flags.
       def self.capture_stderr
         original = $stderr
+        verbose = $VERBOSE
+        $VERBOSE = false
         $stderr = StringIO.new
         result = yield
         [result, $stderr.string]
       ensure
         $stderr = original
+        $VERBOSE = verbose
       end
     end
   end
