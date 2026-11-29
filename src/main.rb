@@ -4,12 +4,14 @@ require_relative "utils/assert"
 require_relative "utils/log"
 
 require_relative "classes/basic/1_variables_and_constants"
+require_relative "classes/basic/2_scopes"
 
-CURRENT_CLASS = 1
+CURRENT_CLASS = 2
 
 # Class number => lesson module. Every lesson module responds to `run`.
 CLASSES = {
   1 => Classes::Basic::VariablesAndConstants,
+  2 => Classes::Basic::Scopes,
 }.freeze
 
 def main(current = CURRENT_CLASS)
