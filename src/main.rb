@@ -14,8 +14,9 @@ require_relative "classes/basic/8_objects_and_references"
 require_relative "classes/basic/9_methods"
 require_relative "classes/basic/10_flow_control"
 require_relative "classes/basic/11_pattern_matching"
+require_relative "classes/basic/12_iterators"
 
-CURRENT_CLASS = 11
+CURRENT_CLASS = 12
 
 # Class number => lesson module. Every lesson module responds to `run`.
 CLASSES = {
@@ -30,6 +31,7 @@ CLASSES = {
   9 => Classes::Basic::Methods,
   10 => Classes::Basic::FlowControl,
   11 => Classes::Basic::PatternMatching,
+  12 => Classes::Basic::Iterators,
 }.freeze
 
 def main(current = CURRENT_CLASS)
