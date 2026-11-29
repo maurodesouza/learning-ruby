@@ -31,3 +31,24 @@ class PrimeNumbersTest < Minitest::Test
     assert_equal [2], Exercises::PrimeNumbers.sieve(2)
   end
 end
+
+class CountWordsTest < Minitest::Test
+  def test_count_normalizes_and_tallies
+    lines = ["Lorem ipsum, dolor.", "lorem IPSUM lorem -- !"]
+
+    assert_equal({ "lorem" => 3, "ipsum" => 2, "dolor" => 1 }, Exercises::CountWords.count(lines))
+  end
+
+  def test_ranking_orders_by_count_then_word
+    counter = { "b" => 2, "a" => 2, "c" => 5 }
+
+    assert_equal [["c", 5], ["a", 2], ["b", 2]], Exercises::CountWords.ranking(counter)
+  end
+
+  def test_reads_the_asset_file
+    counter = Exercises::CountWords.count(File.foreach(Exercises::CountWords::FILE_PATH))
+
+    assert_operator counter.size, :>, 0
+    assert(counter.keys.none? { |word| word.match?(/[[:punct:][:upper:]]/) })
+  end
+end
