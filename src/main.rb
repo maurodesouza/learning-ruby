@@ -27,8 +27,9 @@ require_relative "classes/blocks/closures"
 require_relative "classes/blocks/method_objects"
 require_relative "classes/blocks/enumerators"
 require_relative "classes/mixins/include_and_extend"
+require_relative "classes/mixins/comparable_and_enumerable"
 
-CURRENT_CLASS = 24
+CURRENT_CLASS = 25
 
 # Class number => lesson module. Every lesson module responds to `run`.
 CLASSES = {
@@ -56,6 +57,7 @@ CLASSES = {
   22 => Classes::Blocks::MethodObjects,
   23 => Classes::Blocks::Enumerators,
   24 => Classes::Mixins::IncludeAndExtend,
+  25 => Classes::Mixins::ComparableAndEnumerable,
 }.freeze
 
 def main(current = CURRENT_CLASS)
