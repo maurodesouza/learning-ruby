@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "minitest/autorun"
+require "stringio"
 require_relative "../src/exercises/index"
 
 class FactorialTest < Minitest::Test
@@ -50,5 +51,23 @@ class CountWordsTest < Minitest::Test
 
     assert_operator counter.size, :>, 0
     assert(counter.keys.none? { |word| word.match?(/[[:punct:][:upper:]]/) })
+  end
+end
+
+class GuessTheNumberTest < Minitest::Test
+  def test_hint
+    assert_equal :correct, Exercises::GuessTheNumber.hint(42, 42)
+    assert_equal :less, Exercises::GuessTheNumber.hint(50, 42)
+    assert_equal :more, Exercises::GuessTheNumber.hint(10, 42)
+  end
+
+  def test_full_game_from_scripted_input
+    input = StringIO.new("abc\n80\n20\n42\n")
+    output, = capture_io { Exercises::GuessTheNumber.run(input:, secret: 42) }
+
+    assert_includes output, "It wasn't possible to parse 'abc'"
+    assert_includes output, "less than 80"
+    assert_includes output, "more than 20"
+    assert_includes output, "Total tries: 3"
   end
 end
