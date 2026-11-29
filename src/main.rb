@@ -2,6 +2,7 @@
 
 require_relative "utils/assert"
 require_relative "utils/log"
+require_relative "exercises/index"
 
 require_relative "classes/basic/1_variables_and_constants"
 require_relative "classes/basic/2_scopes"
@@ -91,7 +92,8 @@ CLASSES = {
 def main(current = CURRENT_CLASS)
   lesson = CLASSES[current]
 
-  return puts("Hello!") unless lesson
+  # Any number that is not a class runs the exercises (src/exercises/index.rb).
+  return Exercises::Index.run unless lesson
 
   lesson.run
 end
