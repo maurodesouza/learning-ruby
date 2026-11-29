@@ -41,8 +41,9 @@ require_relative "classes/concurrency/mutex"
 require_relative "classes/concurrency/queue"
 require_relative "classes/concurrency/condition_variable"
 require_relative "classes/concurrency/fibers"
+require_relative "classes/concurrency/ractors"
 
-CURRENT_CLASS = 38
+CURRENT_CLASS = 39
 
 # Class number => lesson module. Every lesson module responds to `run`.
 CLASSES = {
@@ -84,6 +85,7 @@ CLASSES = {
   36 => Classes::Concurrency::Queue,
   37 => Classes::Concurrency::ConditionVariable,
   38 => Classes::Concurrency::Fibers,
+  39 => Classes::Concurrency::Ractors,
 }.freeze
 
 def main(current = CURRENT_CLASS)
